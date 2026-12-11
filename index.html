@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 Interactive English Homework — Wordlist &amp; Tasks 1.1–1.5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .panel-fade {
+      animation: panelFade 0.22s ease-out;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER: STUDENT INFO, LIVE SCORE & SECTION NAVIGATION          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Title, Student Name/Class Inputs & Live Score -->
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 text-white flex items-center justify-center font-black text-xl shadow-xs">
+            📘
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900">
+                A1 Interactive English Homework
+              </h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">
+                Level A1 • Units 1.1–1.5
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Adjectives, <code>to be</code> negative, <code>have/has got</code>, Family, Numbers &amp; Listening</p>
+          </div>
+        </div>
+
+        <!-- Student Name / Class + Live Score Pill -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="studentNameInput" type="text" placeholder="Student Name..."
+            class="w-36 sm:w-44 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          <input id="studentClassInput" type="text" placeholder="Class / Group..."
+            class="w-28 sm:w-32 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+
+          <div class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white flex items-center gap-2 shadow-2xs">
+            <span class="text-xs font-bold text-indigo-200">Score:</span>
+            <span id="liveScoreDisplay" class="text-sm sm:text-base font-black tabular-nums">0 / 40</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (7 Interactive Tabs: 6 Homework Sections + Summary) -->
+      <nav aria-label="Homework Sections" class="flex overflow-x-auto pb-2.5 pt-1 gap-1.5 no-scrollbar">
+        <button type="button" data-tab="1" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-indigo-600 text-white shadow-2xs">
+          1. Wordlist &amp; Opposites
+        </button>
+        <button type="button" data-tab="2" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          2. Task 1.1 (to be)
+        </button>
+        <button type="button" data-tab="3" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          3. Task 1.1B (Stories)
+        </button>
+        <button type="button" data-tab="4" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          4. Task 1.2 (have got)
+        </button>
+        <button type="button" data-tab="5" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          5. Task 1.3 (Family)
+        </button>
+        <button type="button" data-tab="6" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          6. Task 1.4 (Numbers)
+        </button>
+        <button type="button" data-tab="7" class="hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          7. Task 1.5 &amp; Summary
+        </button>
+      </nav>
+    </div>
+
+    <!-- Overall Completion Progress Bar -->
+    <div class="w-full h-1 bg-slate-100">
+      <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-indigo-600 to-amber-400 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN HOMEWORK WORKSPACE                                               -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WORDLIST & OPPOSITE MATCH                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-1" class="hw-panel panel-fade space-y-6">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-xs font-black uppercase">
+              Vocabulary • Wordlist
+            </span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">
+              8 Lesson Adjectives — Tap 🔊 to Listen &amp; Repeat
+            </h2>
+          </div>
+          <button type="button" data-speak="bad, good, friendly, unfriendly, active, lazy, boring, fun"
+            class="speak-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-2xs cursor-pointer">
+            🔊 Listen to All 8 Words
+          </button>
+        </div>
+
+        <div id="wordlistCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Opposite Matching Check (4 pts) -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">🔄 Quick Check: Match the Opposites (4 pts)</h3>
+            <p class="text-xs text-slate-500">Choose the opposite adjective from the wordlist for each word.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnCheckOpposites" type="button"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Answers
+            </button>
+            <button id="btnResetOpposites" type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="oppositesFeedback" class="hidden p-3 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div id="oppositesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" data-goto-tab="2"
+          class="goto-tab-btn px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs cursor-pointer">
+          Next: Task 1.1 (to be) →
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: TASK 1.1 — CHOOSE THE CORRECT OPTIONS (TO BE)                -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-2" class="hw-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 text-sm font-black">1.1</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Choose the correct options (8 pts)</h2>
+              <p class="text-xs text-slate-500">Use <code>'m not</code>, <code>isn't</code>, <code>aren't</code>, and question forms of <code>to be</code>.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCheckTask11" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Task 1.1
+            </button>
+            <button id="btnResetTask11" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="task11Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div id="task11List" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto-tab="1" class="goto-tab-btn px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">← Previous</button>
+        <button type="button" data-goto-tab="3" class="goto-tab-btn px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs cursor-pointer">Next: Task 1.1B (Stories) →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TASK 1.1B — HAVE GOT / HAS GOT MINI-STORIES + TRUE/FALSE     -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-3" class="hw-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-violet-100 text-violet-900 text-sm font-black">1.1B</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Complete the Mini-Stories: <code>have</code> or <code>has</code> (6 pts)</h2>
+              <p class="text-xs text-slate-500">Choose <strong>have</strong> (I / you / we / they) or <strong>has</strong> (he / she / it) in each <code>h___</code> gap.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCheckStories" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Stories
+            </button>
+            <button id="btnResetStories" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="storiesFeedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <!-- 3 Character Story Cards (Ben, Rachel, Jack) -->
+        <div id="storyCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Comprehension True / False Check (3 pts) -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">🔎 Reading Check: True or False? (3 pts)</h3>
+            <p class="text-xs text-slate-500">Read Ben, Rachel, and Jack's stories carefully and choose True or False.</p>
+          </div>
+          <button id="btnCheckStoryTF" type="button"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+            ✓ Check True / False
+          </button>
+        </div>
+
+        <div id="storyTFFeedback" class="hidden p-3 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div id="storyTFList" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto-tab="2" class="goto-tab-btn px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">← Previous</button>
+        <button type="button" data-goto-tab="4" class="goto-tab-btn px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs cursor-pointer">Next: Task 1.2 (have got) →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: TASK 1.2 — COMPLETE THE SENTENCES (CLICKABLE WORD BANK)      -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-4" class="hw-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 text-sm font-black">1.2</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Complete the sentences (8 pts)</h2>
+              <p class="text-xs text-slate-500">Tap a word from the word bank below to fill the active gap (or tap a filled gap to clear it).</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCheckTask12" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Task 1.2
+            </button>
+            <button id="btnResetTask12" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Clickable Word Bank (Exact 8 tiles from screenshot) -->
+        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 space-y-2">
+          <span class="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
+            Word Bank (Tap a tile to place into the highlighted box):
+          </span>
+          <div id="task12WordBank" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="task12Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <!-- Sentences 1–6 (8 gaps total) -->
+        <div id="task12SentencesList" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto-tab="3" class="goto-tab-btn px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">← Previous</button>
+        <button type="button" data-goto-tab="5" class="goto-tab-btn px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs cursor-pointer">Next: Task 1.3 (Family) →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: TASK 1.3 — UNSCRAMBLE THE FAMILY WORDS                       -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-5" class="hw-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 text-sm font-black">1.3</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Type the correct words (6 pts)</h2>
+              <p class="text-xs text-slate-500">Unscramble the letters in each box to spell the family word.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCheckTask13" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Task 1.3
+            </button>
+            <button id="btnResetTask13" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="task13Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div id="task13List" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto-tab="4" class="goto-tab-btn px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">← Previous</button>
+        <button type="button" data-goto-tab="6" class="goto-tab-btn px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs cursor-pointer">Next: Task 1.4 (Numbers) →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: TASK 1.4 — CALCULATE AND TYPE THE RESULTS IN WORDS           -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-6" class="hw-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 text-sm font-black">1.4</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Calculate and type the results in words (4 pts)</h2>
+              <p class="text-xs text-slate-500">Add the numbers and write the English number word (hyphen optional).</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCheckTask14" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Task 1.4
+            </button>
+            <button id="btnResetTask14" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Worked Example Banner -->
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-bold text-emerald-950">
+            ✅ — She is <strong>17 + 10</strong> → <strong class="underline">twenty-seven</strong> years old.
+          </p>
+          <button type="button" data-speak="She is twenty-seven years old."
+            class="speak-btn px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">
+            🔊 Listen
+          </button>
+        </div>
+
+        <div id="task14Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <div id="task14List" class="space-y-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto-tab="5" class="goto-tab-btn px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">← Previous</button>
+        <button type="button" data-goto-tab="7" class="goto-tab-btn px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs cursor-pointer">Next: Task 1.5 &amp; Summary →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 7: TASK 1.5 (LISTENING) + FINAL HOMEWORK SUMMARY CARD           -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-7" class="hw-panel hidden space-y-6">
+      <!-- Task 1.5 Listening & Speaker Match -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 text-sm font-black">1.5</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Listen to the recording. Match the speakers (3 pts)</h2>
+              <p class="text-xs text-slate-500">Play the simulated street interview audio and match <strong>Garold</strong>, <strong>Sheila</strong>, and <strong>Fernando</strong>.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCheckTask15" type="button"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              ✓ Check Task 1.5
+            </button>
+            <button id="btnResetTask15" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Context Cards (Interview & Street) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-sky-50">
+            <svg viewBox="0 0 360 150" class="w-full h-36 block" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="150" fill="#e0f2fe"/>
+              <rect x="0" y="118" width="360" height="32" fill="#bae6fd"/>
+              <circle cx="115" cy="54" r="18" fill="#fed7aa"/>
+              <rect x="92" y="74" width="46" height="46" rx="8" fill="#3b82f6"/>
+              <circle cx="245" cy="54" r="18" fill="#fed7aa"/>
+              <rect x="222" y="74" width="46" height="46" rx="8" fill="#f59e0b"/>
+              <line x1="222" y1="88" x2="180" y2="68" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="176" cy="64" r="8" fill="#f97316"/>
+              <text x="180" y="139" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="13" fill="#0369a1">INTERVIEW</text>
+            </svg>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-amber-50">
+            <svg viewBox="0 0 360 150" class="w-full h-36 block" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="150" fill="#fef3c7"/>
+              <rect x="24" y="22" width="75" height="92" rx="4" fill="#fde68a"/>
+              <rect x="260" y="28" width="76" height="86" rx="4" fill="#fde68a"/>
+              <rect x="0" y="114" width="360" height="36" fill="#cbd5e1"/>
+              <line x1="20" y1="126" x2="340" y2="126" stroke="#ffffff" stroke-width="4" stroke-dasharray="18 14"/>
+              <circle cx="145" cy="74" r="11" fill="#475569"/>
+              <rect x="136" y="86" width="18" height="28" rx="4" fill="#475569"/>
+              <circle cx="205" cy="70" r="11" fill="#64748b"/>
+              <rect x="196" y="82" width="18" height="32" rx="4" fill="#64748b"/>
+              <text x="180" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="13" fill="#78350f">STREET</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Simulated Multi-Voice Audio Player Bar -->
+        <div class="p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnPlayFullInterview" type="button"
+              class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer">
+              ▶ Play Full Street Interview
+            </button>
+            <button id="btnStopInterview" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs cursor-pointer">
+              ⏹ Stop
+            </button>
+            <span id="audioStatusLabel" class="text-xs font-bold text-sky-300 ml-1">Ready (3 speakers)</span>
+          </div>
+
+          <button id="btnToggleScript" type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-amber-300 cursor-pointer">
+            📄 Show Script
+          </button>
+        </div>
+
+        <!-- Collapsible Exact Transcript -->
+        <div id="interviewScriptBox" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 text-xs sm:text-sm leading-relaxed">
+          <div class="space-y-1">
+            <p class="font-black text-indigo-700">Interview 1 — Garold</p>
+            <p><strong>Presenter:</strong> Hello! What is your name?</p>
+            <p><strong>Garold:</strong> Hi! I am Garold.</p>
+            <p><strong>Presenter:</strong> Is your family big or small?</p>
+            <p><strong>Garold:</strong> I have got a small family. I've got a wife and a daughter. My daughter is one year old. She is very active!</p>
+          </div>
+          <div class="space-y-1 border-t border-slate-200 pt-3">
+            <p class="font-black text-fuchsia-700">Interview 2 — Sheila</p>
+            <p><strong>Presenter:</strong> Hello! What is your name?</p>
+            <p><strong>Sheila:</strong> Hello! I am Sheila.</p>
+            <p><strong>Presenter:</strong> Is your family big or small?</p>
+            <p><strong>Sheila:</strong> My family is big and happy. I have got a mother, a father, a husband and two children and... a pony!</p>
+          </div>
+          <div class="space-y-1 border-t border-slate-200 pt-3">
+            <p class="font-black text-emerald-700">Interview 3 — Fernando</p>
+            <p><strong>Presenter:</strong> Hello! What is your name?</p>
+            <p><strong>Fernando:</strong> Hello! I am Fernando.</p>
+            <p><strong>Presenter:</strong> Is your family big or small?</p>
+            <p><strong>Fernando:</strong> My family is small. I have got a wife and a son. I love them!</p>
+          </div>
+        </div>
+
+        <div id="task15Feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold"></div>
+
+        <!-- Speaker Matching Rows -->
+        <div id="task15List" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- FINAL HOMEWORK SUMMARY CARD & COPY FOR TEACHER                    -->
+      <!-- ================================================================= -->
+      <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider">
+              Homework Report Card
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1">Final Homework Summary</h2>
+            <p id="summaryStudentLine" class="text-xs sm:text-sm text-indigo-100 mt-0.5">
+              Student: Not entered • Class: Not entered
+            </p>
+          </div>
+
+          <div class="bg-white/15 backdrop-blur border border-white/25 rounded-2xl px-5 py-3 text-center">
+            <span class="text-[11px] font-black uppercase tracking-wider text-indigo-200 block">Total Score</span>
+            <span id="summaryTotalScore" class="text-3xl sm:text-4xl font-black tabular-nums">0 / 40</span>
+          </div>
+        </div>
+
+        <!-- Task-by-Task Breakdown Grid -->
+        <div id="summaryChecklistGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Copy Results Action -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/20">
+          <p id="copyStatusMessage" class="text-xs sm:text-sm font-bold text-amber-200">
+            Click "Check" on each task, then copy your results to send to your teacher!
+          </p>
+          <button id="btnCopyTeacherReport" type="button"
+            class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            📋 Copy Results for Teacher
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-start">
+        <button type="button" data-goto-tab="6" class="goto-tab-btn px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">← Previous</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SELF-CONTAINED JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES / SAFE DOM)     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. EXACT EXERCISE DATA FROM UPLOADED MATERIALS (40 TOTAL POINTS)
+    // =========================================================================
+    const WORDLIST_ITEMS = [
+      { word: "bad", opposite: "good", emoji: "👎", hint: "not good" },
+      { word: "good", opposite: "bad", emoji: "👍", hint: "nice, well" },
+      { word: "friendly", opposite: "unfriendly", emoji: "😊", hint: "kind to people" },
+      { word: "unfriendly", opposite: "friendly", emoji: "😠", hint: "not kind" },
+      { word: "active", opposite: "lazy", emoji: "🏃", hint: "always moving" },
+      { word: "lazy", opposite: "active", emoji: "🛋️", hint: "does not want to work" },
+      { word: "boring", opposite: "fun", emoji: "🥱", hint: "not interesting" },
+      { word: "fun", opposite: "boring", emoji: "🎉", hint: "enjoyable, exciting" }
+    ];
+
+    const OPPOSITE_PAIRS = [
+      { id: "opp1", word: "bad", answer: "good", options: ["good", "lazy", "fun", "unfriendly"] },
+      { id: "opp2", word: "friendly", answer: "unfriendly", options: ["boring", "unfriendly", "bad", "active"] },
+      { id: "opp3", word: "active", answer: "lazy", options: ["good", "fun", "lazy", "friendly"] },
+      { id: "opp4", word: "boring", answer: "fun", options: ["unfriendly", "bad", "lazy", "fun"] }
+    ];
+
+    const TASK_11_ITEMS = [
+      { id: 1, before: "1. Brian", after: "active.", options: ["isn't", "'m not", "aren't"], answer: "isn't", full: "Brian isn't active." },
+      { id: 2, before: "2. We", after: "from Spain.", options: ["aren't", "isn't", "'m not"], answer: "aren't", full: "We aren't from Spain." },
+      { id: 3, before: "3. —", after: "boring?", options: ["Is he", "Are he", "Am he"], answer: "Is he", full: "Is he boring?" },
+      { id: 4, before: "4. — No, he", after: ".", options: ["isn't", "aren't", "'m not"], answer: "isn't", full: "No, he isn't." },
+      { id: 5, before: "5. I", after: "from France.", options: ["'m not", "isn't", "aren't"], answer: "'m not", full: "I'm not from France." },
+      { id: 6, before: "6. Albert and Fiona", after: "lazy.", options: ["aren't", "isn't", "'m not"], answer: "aren't", full: "Albert and Fiona aren't lazy." },
+      { id: 7, before: "7. Where", after: "from?", options: ["are you", "is you", "am you"], answer: "are you", full: "Where are you from?" },
+      { id: 8, before: "8. Bella", after: "fun.", options: ["isn't", "aren't", "'m not"], answer: "isn't", full: "Bella isn't fun." }
+    ];
+
+    const STORY_CARDS_DATA = [
+      {
+        id: "ben",
+        name: "Ben",
+        emoji: "👨",
+        color: "bg-sky-50 border-sky-200",
+        p1: "Hi! I am Ben. I",
+        g1: "ben_1",
+        a1: "have",
+        p2: "got a wife. She",
+        g2: "ben_2",
+        a2: "has",
+        p3: "got a sister, Sandra.",
+        full: "Hi! I am Ben. I have got a wife. She has got a sister, Sandra."
+      },
+      {
+        id: "rachel",
+        name: "Rachel",
+        emoji: "👩",
+        color: "bg-fuchsia-50 border-fuchsia-200",
+        p1: "Hello! I am Rachel. I am thirty years old. I",
+        g1: "rachel_1",
+        a1: "have",
+        p2: "got a brother. He",
+        g2: "rachel_2",
+        a2: "has",
+        p3: "got a daughter, Emily.",
+        full: "Hello! I am Rachel. I am thirty years old. I have got a brother. He has got a daughter, Emily."
+      },
+      {
+        id: "jack",
+        name: "Jack",
+        emoji: "🧑🏽‍🦱",
+        color: "bg-amber-50 border-amber-200",
+        p1: "Hi! I am Jack. I am from Brazil. I",
+        g1: "jack_1",
+        a1: "have",
+        p2: "got a friend. He",
+        g2: "jack_2",
+        a2: "has",
+        p3: "got a wife, Carolina.",
+        full: "Hi! I am Jack. I am from Brazil. I have got a friend. He has got a wife, Carolina."
+      }
+    ];
+
+    const STORY_TF_ITEMS = [
+      { id: "tf1", statement: "1. Sandra is Ben's wife.", answer: "False", explain: "False — Sandra is Ben's wife's sister." },
+      { id: "tf2", statement: "2. Emily is Rachel's brother's daughter.", answer: "True", explain: "True — Rachel's brother has got a daughter, Emily." },
+      { id: "tf3", statement: "3. Carolina is Jack's friend's wife.", answer: "True", explain: "True — Jack's friend has got a wife, Carolina." }
+    ];
+
+    const TASK_12_BANK = ["have got", "Has", "haven't", "have got", "has got", "have got", "hasn't", "Have"];
+
+    const TASK_12_GAPS = [
+      { gapId: 0, sentenceNum: "1.", prefix: "I", suffix: "a sister.", answer: "have got" },
+      { gapId: 1, sentenceNum: "2.", prefix: "She", suffix: "a husband.", answer: "has got" },
+      { gapId: 2, sentenceNum: "3.", prefix: "We", suffix: "a big family.", answer: "have got" },
+      { gapId: 3, sentenceNum: "4.", prefix: "—", suffix: "you got a skateboard?", answer: "Have" },
+      { gapId: 4, sentenceNum: "", prefix: "— No, I", suffix: ".", answer: "haven't" },
+      { gapId: 5, sentenceNum: "5.", prefix: "Wow! They", suffix: "seven children!", answer: "have got" },
+      { gapId: 6, sentenceNum: "6.", prefix: "—", suffix: "she got a husband?", answer: "Has" },
+      { gapId: 7, sentenceNum: "", prefix: "— No, she", suffix: ".", answer: "hasn't" }
+    ];
+
+    const TASK_13_ITEMS = [
+      { id: 1, prefix: "1. Our", scrambled: "osn", suffix: "is five years old.", answer: "son" },
+      { id: 2, prefix: "2. My", scrambled: "istres", suffix: "is thirty.", answer: "sister" },
+      { id: 3, prefix: "3. His", scrambled: "othmer", suffix: "is from Italy.", answer: "mother" },
+      { id: 4, prefix: "4. Their", scrambled: "inerhcld", suffix: "are six and ten years old.", answer: "children" },
+      { id: 5, prefix: "5. My", scrambled: "afthdgarnre", suffix: "is ninety-nine!", answer: "grandfather" },
+      { id: 6, prefix: "6. Her", scrambled: "ubsdnha", suffix: "is from Germany.", answer: "husband" }
+    ];
+
+    const TASK_14_ITEMS = [
+      { id: 1, q: "1. — How old is Ben?", prefix: "— Ben is", math: "7 + 10", suffix: "years old.", answers: ["seventeen"] },
+      { id: 2, q: "2. — How old is your grandmother?", prefix: "— She is", math: "55 + 30", suffix: "years old.", answers: ["eighty-five", "eighty five"] },
+      { id: 3, q: "3. — How old are you?", prefix: "— I am", math: "19 + 12", suffix: "years old.", answers: ["thirty-one", "thirty one"] },
+      { id: 4, q: "4. — How old are your brother and sister?", prefix: "— They are", math: "8 + 5", suffix: "years old.", answers: ["thirteen"] }
+    ];
+
+    const TASK_15_ITEMS = [
+      {
+        id: "spk1",
+        desc: "Small family: a wife and a very active one-year-old daughter.",
+        answer: "Garold",
+        options: ["Garold", "Sheila", "Fernando"]
+      },
+      {
+        id: "spk2",
+        desc: "Big happy family: a mother, a father, a husband, two children, and a pony!",
+        answer: "Sheila",
+        options: ["Garold", "Sheila", "Fernando"]
+      },
+      {
+        id: "spk3",
+        desc: "Small family: a wife and a son.",
+        answer: "Fernando",
+        options: ["Garold", "Sheila", "Fernando"]
+      }
+    ];
+
+    const INTERVIEW_LINES = [
+      { speaker: "Presenter", rate: 0.96, pitch: 1.05, text: "Interview one. Hello! What is your name?" },
+      { speaker: "Garold", rate: 0.92, pitch: 0.88, text: "Hi! I am Garold." },
+      { speaker: "Presenter", rate: 0.96, pitch: 1.05, text: "Is your family big or small?" },
+      { speaker: "Garold", rate: 0.92, pitch: 0.88, text: "I have got a small family. I've got a wife and a daughter. My daughter is one year old. She is very active!" },
+
+      { speaker: "Presenter", rate: 0.96, pitch: 1.05, text: "Interview two. Hello! What is your name?" },
+      { speaker: "Sheila", rate: 0.95, pitch: 1.22, text: "Hello! I am Sheila." },
+      { speaker: "Presenter", rate: 0.96, pitch: 1.05, text: "Is your family big or small?" },
+      { speaker: "Sheila", rate: 0.95, pitch: 1.22, text: "My family is big and happy. I have got a mother, a father, a husband and two children and... a pony!" },
+
+      { speaker: "Presenter", rate: 0.96, pitch: 1.05, text: "Interview three. Hello! What is your name?" },
+      { speaker: "Fernando", rate: 0.90, pitch: 0.82, text: "Hello! I am Fernando." },
+      { speaker: "Presenter", rate: 0.96, pitch: 1.05, text: "Is your family big or small?" },
+      { speaker: "Fernando", rate: 0.90, pitch: 0.82, text: "My family is small. I have got a wife and a son. I love them!" }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SCORE CALCULATION (40 POINTS MAX)
+    // =========================================================================
+    const state = {
+      oppAnswers: {},
+      oppChecked: false,
+
+      t11Answers: {},
+      t11Checked: false,
+
+      storyAnswers: {},
+      storyChecked: false,
+
+      tfAnswers: {},
+      tfChecked: false,
+
+      t12Placed: Array(8).fill(null), // stores bankIdx or null
+      t12ActiveGap: 0,
+      t12Checked: false,
+
+      t13Inputs: {},
+      t13Checked: false,
+
+      t14Inputs: {},
+      t14Checked: false,
+
+      t15Answers: {},
+      t15Checked: false,
+
+      scriptVisible: false,
+      audioPlaying: false
+    };
+
+    function getTaskScores() {
+      let opp = 0;
+      OPPOSITE_PAIRS.forEach(p => { if (state.oppAnswers[p.id] === p.answer) opp++; });
+
+      let t11 = 0;
+      TASK_11_ITEMS.forEach(item => { if (state.t11Answers[item.id] === item.answer) t11++; });
+
+      let stories = 0;
+      STORY_CARDS_DATA.forEach(c => {
+        if (state.storyAnswers[c.g1] === c.a1) stories++;
+        if (state.storyAnswers[c.g2] === c.a2) stories++;
+      });
+
+      let tf = 0;
+      STORY_TF_ITEMS.forEach(item => { if (state.tfAnswers[item.id] === item.answer) tf++; });
+
+      let t12 = 0;
+      TASK_12_GAPS.forEach((g, idx) => {
+        const bIdx = state.t12Placed[idx];
+        if (bIdx !== null && TASK_12_BANK[bIdx] === g.answer) t12++;
+      });
+
+      let t13 = 0;
+      TASK_13_ITEMS.forEach(item => {
+        const val = (state.t13Inputs[item.id] || "").trim().toLowerCase();
+        if (val === item.answer) t13++;
+      });
+
+      let t14 = 0;
+      TASK_14_ITEMS.forEach(item => {
+        const val = (state.t14Inputs[item.id] || "").trim().toLowerCase().replace(/\s+/g, " ");
+        if (item.answers.includes(val)) t14++;
+      });
+
+      let t15 = 0;
+      TASK_15_ITEMS.forEach(item => { if (state.t15Answers[item.id] === item.answer) t15++; });
+
+      const total = opp + t11 + stories + tf + t12 + t13 + t14 + t15;
+      return { opp, t11, stories, tf, t12, t13, t14, t15, total, max: 40 };
+    }
+
+    function updateScoreAndSummary() {
+      const s = getTaskScores();
+      document.getElementById("liveScoreDisplay").textContent = `${s.total} / ${s.max}`;
+      document.getElementById("summaryTotalScore").textContent = `${s.total} / ${s.max}`;
+      document.getElementById("overallProgressBar").style.width = Math.round((s.total / s.max) * 100) + "%";
+
+      const stName = document.getElementById("studentNameInput").value.trim() || "Not entered";
+      const stClass = document.getElementById("studentClassInput").value.trim() || "Not entered";
+      document.getElementById("summaryStudentLine").textContent = `Student: ${stName} • Class: ${stClass}`;
+
+      const rows = [
+        { label: "Wordlist Opposites", score: s.opp, max: 4, done: state.oppChecked },
+        { label: "Task 1.1 (to be)", score: s.t11, max: 8, done: state.t11Checked },
+        { label: "Task 1.1B (Stories)", score: s.stories, max: 6, done: state.storyChecked },
+        { label: "Task 1.1B (True/False)", score: s.tf, max: 3, done: state.tfChecked },
+        { label: "Task 1.2 (have got)", score: s.t12, max: 8, done: state.t12Checked },
+        { label: "Task 1.3 (Family)", score: s.t13, max: 6, done: state.t13Checked },
+        { label: "Task 1.4 (Numbers)", score: s.t14, max: 4, done: state.t14Checked },
+        { label: "Task 1.5 (Listening)", score: s.t15, max: 3, done: state.t15Checked }
+      ];
+
+      document.getElementById("summaryChecklistGrid").innerHTML = rows.map(r => `
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-extrabold block">${escapeHtml(r.label)}</span>
+            <span class="text-[11px] text-indigo-200">${r.done ? "✓ Checked" : "Not checked yet"}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-white text-indigo-950 font-black text-xs tabular-nums">
+            ${r.score} / ${r.max}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 3. SAFE SPEECH SYNTHESIS HELPERS
+    // =========================================================================
+    function speakText(text, rate = 0.92, pitch = 1.0) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = rate;
+          u.pitch = pitch;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {
+        // Safe silent fallback
+      }
+    }
+
+    function playFullStreetInterview() {
+      try {
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("audioStatusLabel").textContent = "Speech not supported — open script to read!";
+          return;
+        }
+        window.speechSynthesis.cancel();
+        state.audioPlaying = true;
+        const statusEl = document.getElementById("audioStatusLabel");
+
+        INTERVIEW_LINES.forEach((line, idx) => {
+          const u = new SpeechSynthesisUtterance(line.text);
+          u.lang = "en-US";
+          u.rate = line.rate;
+          u.pitch = line.pitch;
+          u.onstart = () => {
+            statusEl.textContent = `Speaking: ${line.speaker}...`;
+          };
+          if (idx === INTERVIEW_LINES.length - 1) {
+            u.onend = () => {
+              state.audioPlaying = false;
+              statusEl.textContent = "Finished! Match the 3 speakers below.";
+            };
+          }
+          window.speechSynthesis.speak(u);
+        });
+      } catch (e) {
+        document.getElementById("audioStatusLabel").textContent = "Audio unavailable — click Show Script!";
+      }
+    }
+
+    function stopStreetInterview() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      state.audioPlaying = false;
+      document.getElementById("audioStatusLabel").textContent = "Stopped";
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function switchTab(tabNum) {
+      document.querySelectorAll(".hw-panel").forEach(p => p.classList.add("hidden"));
+      const target = document.getElementById("tab-panel-" + tabNum);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".hw-tab-btn").forEach(btn => {
+        const num = Number(btn.getAttribute("data-tab"));
+        btn.className = num === tabNum
+          ? "hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-indigo-600 text-white shadow-2xs"
+          : "hw-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+      });
+
+      updateScoreAndSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 4. SECTION RENDERERS
+    // =========================================================================
+    function renderWordlistAndOpposites() {
+      document.getElementById("wordlistCardsGrid").innerHTML = WORDLIST_ITEMS.map(item => `
+        <button type="button" data-speak="${escapeHtml(item.word)}"
+          class="speak-btn p-4 rounded-2xl bg-white hover:bg-emerald-100/70 border border-emerald-200 text-left transition shadow-2xs cursor-pointer space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">${item.emoji}</span>
+            <span class="text-xs font-extrabold text-emerald-700">🔊</span>
+          </div>
+          <p class="text-base font-black text-slate-900">${escapeHtml(item.word)}</p>
+          <p class="text-xs text-slate-500">${escapeHtml(item.hint)}</p>
+        </button>
+      `).join("");
+
+      document.getElementById("oppositesList").innerHTML = OPPOSITE_PAIRS.map((p, idx) => {
+        const val = state.oppAnswers[p.id] || "";
+        const isRight = val === p.answer;
+        let border = "border-slate-200 bg-slate-50";
+        if (state.oppChecked) {
+          border = isRight ? "border-emerald-500 bg-emerald-50/70" : "border-rose-500 bg-rose-50/70";
+        }
+        return `
+          <div class="p-4 rounded-2xl border-2 ${border} flex items-center justify-between gap-3">
+            <span class="text-sm font-black text-slate-900">${idx + 1}. ${escapeHtml(p.word)} ↔</span>
+            <div class="flex items-center gap-2">
+              <select data-opp-id="${p.id}"
+                class="opp-select px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">opposite...</option>
+                ${p.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+              ${state.oppChecked ? `<span class="text-xs font-black ${isRight ? "text-emerald-700" : "text-rose-700"}">${isRight ? "✓" : "✗ " + p.answer}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTask11() {
+      document.getElementById("task11List").innerHTML = TASK_11_ITEMS.map(item => {
+        const val = state.t11Answers[item.id] || "";
+        const isRight = val === item.answer;
+        let border = "border-slate-200 bg-slate-50/70";
+        if (state.t11Checked) {
+          border = isRight ? "border-emerald-500 bg-emerald-50/60" : "border-rose-500 bg-rose-50/60";
+        }
+        return `
+          <div class="p-4 rounded-2xl border-2 ${border} flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
+              <span>${escapeHtml(item.before)}</span>
+              <select data-t11-id="${item.id}"
+                class="t11-select px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">choose...</option>
+                ${item.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+              <span>${escapeHtml(item.after)}</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${state.t11Checked
+                ? `<span class="text-xs font-black ${isRight ? "text-emerald-700" : "text-rose-700"}">${isRight ? "✓ " + item.answer : "✗ " + item.answer}</span>`
+                : ""
+              }
+              <button type="button" data-speak="${escapeHtml(item.full)}"
+                class="speak-btn px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold cursor-pointer">
+                🔊
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStoriesAndTF() {
+      document.getElementById("storyCardsGrid").innerHTML = STORY_CARDS_DATA.map(card => {
+        const v1 = state.storyAnswers[card.g1] || "";
+        const v2 = state.storyAnswers[card.g2] || "";
+        const r1 = v1 === card.a1;
+        const r2 = v2 === card.a2;
+
+        const selClass = (checked, ok) => !checked
+          ? "border-slate-300 bg-white text-indigo-700"
+          : ok
+            ? "border-emerald-500 bg-emerald-100 text-emerald-950"
+            : "border-rose-500 bg-rose-100 text-rose-950";
+
+        return `
+          <div class="p-5 rounded-3xl border-2 ${card.color} flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${card.emoji}</span>
+                <span class="text-sm font-black text-slate-900">${escapeHtml(card.name)}</span>
+              </div>
+              <button type="button" data-speak="${escapeHtml(card.full)}"
+                class="speak-btn px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-indigo-700 cursor-pointer">
+                🔊 Listen
+              </button>
+            </div>
+
+            <p class="text-sm font-semibold text-slate-800 leading-loose">
+              ${escapeHtml(card.p1)}
+              <select data-story-gap="${card.g1}"
+                class="story-gap-select mx-1 px-2.5 py-1 rounded-xl border-2 font-black text-xs sm:text-sm ${selClass(state.storyChecked, r1)}">
+                <option value="">h___</option>
+                <option value="have" ${v1 === "have" ? "selected" : ""}>have</option>
+                <option value="has" ${v1 === "has" ? "selected" : ""}>has</option>
+              </select>
+              ${escapeHtml(card.p2)}
+              <select data-story-gap="${card.g2}"
+                class="story-gap-select mx-1 px-2.5 py-1 rounded-xl border-2 font-black text-xs sm:text-sm ${selClass(state.storyChecked, r2)}">
+                <option value="">h___</option>
+                <option value="have" ${v2 === "have" ? "selected" : ""}>have</option>
+                <option value="has" ${v2 === "has" ? "selected" : ""}>has</option>
+              </select>
+              ${escapeHtml(card.p3)}
+            </p>
+
+            ${state.storyChecked
+              ? `<p class="text-xs font-extrabold ${r1 && r2 ? "text-emerald-700" : "text-rose-700"}">
+                  ${r1 && r2 ? "✓ Both gaps correct!" : `✓ Answers: ${card.a1} / ${card.a2}`}
+                </p>`
+              : ""
+            }
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("storyTFList").innerHTML = STORY_TF_ITEMS.map(item => {
+        const picked = state.tfAnswers[item.id] || "";
+        const isRight = picked === item.answer;
+        let rowBorder = "border-slate-200 bg-slate-50";
+        if (state.tfChecked) {
+          rowBorder = isRight ? "border-emerald-500 bg-emerald-50/70" : "border-rose-500 bg-rose-50/70";
+        }
+        return `
+          <div class="p-4 rounded-2xl border-2 ${rowBorder} flex flex-wrap items-center justify-between gap-3">
+            <span class="text-sm font-bold text-slate-900">${escapeHtml(item.statement)}</span>
+            <div class="flex items-center gap-2">
+              ${["True", "False"].map(opt => `
+                <button type="button" data-tf-id="${item.id}" data-tf-val="${opt}"
+                  class="tf-choice-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${picked === opt
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"}">
+                  ${opt}
+                </button>
+              `).join("")}
+              ${state.tfChecked
+                ? `<span class="text-xs font-black ml-1 ${isRight ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(item.explain)}</span>`
+                : ""
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTask12() {
+      const usedSet = new Set(state.t12Placed.filter(v => v !== null));
+
+      document.getElementById("task12WordBank").innerHTML = TASK_12_BANK.map((word, bIdx) => {
+        const isUsed = usedSet.has(bIdx);
+        return `
+          <button type="button" data-bank-idx="${bIdx}" ${isUsed ? "disabled" : ""}
+            class="bank-tile-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition ${isUsed
+              ? "bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed line-through"
+              : "bg-white hover:bg-indigo-600 text-slate-900 hover:text-white border-slate-300 shadow-2xs cursor-pointer"}">
+            ${escapeHtml(word)}
+          </button>
+        `;
+      }).join("");
+
+      const rowsHtml = [
+        renderT12Row([TASK_12_GAPS[0]]),
+        renderT12Row([TASK_12_GAPS[1]]),
+        renderT12Row([TASK_12_GAPS[2]]),
+        renderT12Row([TASK_12_GAPS[3], TASK_12_GAPS[4]]),
+        renderT12Row([TASK_12_GAPS[5]]),
+        renderT12Row([TASK_12_GAPS[6], TASK_12_GAPS[7]])
+      ].join("");
+
+      document.getElementById("task12SentencesList").innerHTML = rowsHtml;
+    }
+
+    function renderT12Row(gapsGroup) {
+      return `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
+          ${gapsGroup.map(g => {
+            const bIdx = state.t12Placed[g.gapId];
+            const word = bIdx !== null ? TASK_12_BANK[bIdx] : "";
+            const isActive = state.t12ActiveGap === g.gapId;
+            const isRight = word === g.answer;
+
+            let slotStyle = isActive
+              ? "border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-300"
+              : "border-slate-300 bg-white text-slate-800 hover:border-indigo-400";
+
+            if (state.t12Checked) {
+              slotStyle = isRight
+                ? "border-emerald-500 bg-emerald-100 text-emerald-950"
+                : "border-rose-500 bg-rose-100 text-rose-950";
+            }
+
+            return `
+              <span>${escapeHtml(g.sentenceNum)} ${escapeHtml(g.prefix)}</span>
+              <button type="button" data-gap-id="${g.gapId}"
+                class="t12-gap-btn min-w-[104px] px-3 py-1.5 rounded-xl border-2 text-center font-black text-xs sm:text-sm transition cursor-pointer ${slotStyle}">
+                ${word ? escapeHtml(word) : "______"}
+              </button>
+              <span>${escapeHtml(g.suffix)}</span>
+              ${state.t12Checked && !isRight
+                ? `<span class="text-xs font-black text-rose-700">(✓ ${escapeHtml(g.answer)})</span>`
+                : ""
+              }
+            `;
+          }).join(" ")}
+        </div>
+      `;
+    }
+
+    function renderTask13() {
+      document.getElementById("task13List").innerHTML = TASK_13_ITEMS.map(item => {
+        const val = state.t13Inputs[item.id] || "";
+        const isRight = val.trim().toLowerCase() === item.answer;
+        let rowStyle = "border-slate-200 bg-slate-50/70";
+        if (state.t13Checked) {
+          rowStyle = isRight ? "border-emerald-500 bg-emerald-50/60" : "border-rose-500 bg-rose-50/60";
+        }
+        return `
+          <div class="p-4 rounded-2xl border-2 ${rowStyle} flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
+              <span>${escapeHtml(item.prefix)}</span>
+              <input type="text" data-t13-id="${item.id}" value="${escapeHtml(val)}" placeholder="${escapeHtml(item.scrambled)}"
+                class="t13-input w-36 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-center font-black text-indigo-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span>${escapeHtml(item.suffix)}</span>
+            </div>
+
+            ${state.t13Checked
+              ? `<span class="text-xs font-black ${isRight ? "text-emerald-700" : "text-rose-700"}">
+                  ${isRight ? "✓ " + item.answer : "✗ " + item.answer}
+                </span>`
+              : `<span class="text-xs font-bold text-slate-400">Letters: <strong>${escapeHtml(item.scrambled)}</strong></span>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTask14() {
+      document.getElementById("task14List").innerHTML = TASK_14_ITEMS.map(item => {
+        const val = state.t14Inputs[item.id] || "";
+        const norm = val.trim().toLowerCase().replace(/\s+/g, " ");
+        const isRight = item.answers.includes(norm);
+        let rowStyle = "border-slate-200 bg-slate-50/70";
+        if (state.t14Checked) {
+          rowStyle = isRight ? "border-emerald-500 bg-emerald-50/60" : "border-rose-500 bg-rose-50/60";
+        }
+        return `
+          <div class="p-4 rounded-2xl border-2 ${rowStyle} space-y-2">
+            <p class="text-sm font-black text-slate-900">${escapeHtml(item.q)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold text-slate-800">
+                <span>${escapeHtml(item.prefix)}</span>
+                <input type="text" data-t14-id="${item.id}" value="${escapeHtml(val)}" placeholder="${escapeHtml(item.math)}"
+                  class="t14-input w-40 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-center font-black text-indigo-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span>${escapeHtml(item.suffix)}</span>
+              </div>
+
+              ${state.t14Checked
+                ? `<span class="text-xs font-black ${isRight ? "text-emerald-700" : "text-rose-700"}">
+                    ${isRight ? "✓ " + item.answers[0] : "✗ " + item.answers[0]}
+                  </span>`
+                : `<span class="text-xs font-bold text-slate-400">Calculate: <strong>${escapeHtml(item.math)}</strong></span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTask15() {
+      document.getElementById("task15List").innerHTML = TASK_15_ITEMS.map((item, idx) => {
+        const val = state.t15Answers[item.id] || "";
+        const isRight = val === item.answer;
+        let rowStyle = "border-slate-200 bg-slate-50/70";
+        if (state.t15Checked) {
+          rowStyle = isRight ? "border-emerald-500 bg-emerald-50/60" : "border-rose-500 bg-rose-50/60";
+        }
+        return `
+          <div class="p-4 rounded-2xl border-2 ${rowStyle} flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm font-bold text-slate-900">
+              <span class="font-black text-indigo-700 mr-1">${idx + 1}.</span> ${escapeHtml(item.desc)}
+            </p>
+            <div class="flex items-center gap-2">
+              <select data-t15-id="${item.id}"
+                class="t15-select px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">speaker...</option>
+                ${item.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+              ${state.t15Checked
+                ? `<span class="text-xs font-black ${isRight ? "text-emerald-700" : "text-rose-700"}">${isRight ? "✓" : "✗ " + item.answer}</span>`
+                : ""
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showBanner(id, score, max, customMsg) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.className = score === max
+        ? "p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-950 border border-emerald-300"
+        : "p-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 border border-amber-300";
+      el.textContent = customMsg || `You scored ${score} / ${max}!`;
+    }
+
+    // =========================================================================
+    // 5. EVENT BINDING ON DOMContentLoaded
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderWordlistAndOpposites();
+      renderTask11();
+      renderStoriesAndTF();
+      renderTask12();
+      renderTask13();
+      renderTask14();
+      renderTask15();
+      updateScoreAndSummary();
+
+      // Tab Navigation
+      document.querySelectorAll(".hw-tab-btn, .goto-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-tab") || btn.getAttribute("data-goto-tab"));
+          if (target) switchTab(target);
+        });
+      });
+
+      // Student Info Live Update
+      document.getElementById("studentNameInput").addEventListener("input", updateScoreAndSummary);
+      document.getElementById("studentClassInput").addEventListener("input", updateScoreAndSummary);
+
+      // Section 1: Opposites Check & Reset
+      document.getElementById("btnCheckOpposites").addEventListener("click", () => {
+        state.oppChecked = true;
+        renderWordlistAndOpposites();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("oppositesFeedback", s.opp, 4, `Opposite Match Score: ${s.opp} / 4!`);
+      });
+
+      document.getElementById("btnResetOpposites").addEventListener("click", () => {
+        state.oppAnswers = {};
+        state.oppChecked = false;
+        document.getElementById("oppositesFeedback").classList.add("hidden");
+        renderWordlistAndOpposites();
+        updateScoreAndSummary();
+      });
+
+      // Section 2: Task 1.1 Check & Reset
+      document.getElementById("btnCheckTask11").addEventListener("click", () => {
+        state.t11Checked = true;
+        renderTask11();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("task11Feedback", s.t11, 8, `Task 1.1 Score: ${s.t11} / 8!`);
+      });
+
+      document.getElementById("btnResetTask11").addEventListener("click", () => {
+        state.t11Answers = {};
+        state.t11Checked = false;
+        document.getElementById("task11Feedback").classList.add("hidden");
+        renderTask11();
+        updateScoreAndSummary();
+      });
+
+      // Section 3: Stories & True/False Check & Reset
+      document.getElementById("btnCheckStories").addEventListener("click", () => {
+        state.storyChecked = true;
+        renderStoriesAndTF();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("storiesFeedback", s.stories, 6, `Mini-Stories Score: ${s.stories} / 6!`);
+      });
+
+      document.getElementById("btnResetStories").addEventListener("click", () => {
+        state.storyAnswers = {};
+        state.storyChecked = false;
+        document.getElementById("storiesFeedback").classList.add("hidden");
+        renderStoriesAndTF();
+        updateScoreAndSummary();
+      });
+
+      document.getElementById("btnCheckStoryTF").addEventListener("click", () => {
+        state.tfChecked = true;
+        renderStoriesAndTF();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("storyTFFeedback", s.tf, 3, `True / False Score: ${s.tf} / 3!`);
+      });
+
+      // Section 4: Task 1.2 Check & Reset
+      document.getElementById("btnCheckTask12").addEventListener("click", () => {
+        state.t12Checked = true;
+        renderTask12();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("task12Feedback", s.t12, 8, `Task 1.2 Score: ${s.t12} / 8!`);
+      });
+
+      document.getElementById("btnResetTask12").addEventListener("click", () => {
+        state.t12Placed = Array(8).fill(null);
+        state.t12ActiveGap = 0;
+        state.t12Checked = false;
+        document.getElementById("task12Feedback").classList.add("hidden");
+        renderTask12();
+        updateScoreAndSummary();
+      });
+
+      // Section 5: Task 1.3 Check & Reset
+      document.getElementById("btnCheckTask13").addEventListener("click", () => {
+        state.t13Checked = true;
+        renderTask13();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("task13Feedback", s.t13, 6, `Task 1.3 Family Words Score: ${s.t13} / 6!`);
+      });
+
+      document.getElementById("btnResetTask13").addEventListener("click", () => {
+        state.t13Inputs = {};
+        state.t13Checked = false;
+        document.getElementById("task13Feedback").classList.add("hidden");
+        renderTask13();
+        updateScoreAndSummary();
+      });
+
+      // Section 6: Task 1.4 Check & Reset
+      document.getElementById("btnCheckTask14").addEventListener("click", () => {
+        state.t14Checked = true;
+        renderTask14();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("task14Feedback", s.t14, 4, `Task 1.4 Numbers Score: ${s.t14} / 4!`);
+      });
+
+      document.getElementById("btnResetTask14").addEventListener("click", () => {
+        state.t14Inputs = {};
+        state.t14Checked = false;
+        document.getElementById("task14Feedback").classList.add("hidden");
+        renderTask14();
+        updateScoreAndSummary();
+      });
+
+      // Section 7: Task 1.5 Audio, Script, Check & Reset
+      document.getElementById("btnPlayFullInterview").addEventListener("click", playFullStreetInterview);
+      document.getElementById("btnStopInterview").addEventListener("click", stopStreetInterview);
+
+      document.getElementById("btnToggleScript").addEventListener("click", () => {
+        state.scriptVisible = !state.scriptVisible;
+        document.getElementById("interviewScriptBox").classList.toggle("hidden", !state.scriptVisible);
+        document.getElementById("btnToggleScript").textContent = state.scriptVisible ? "📄 Hide Script" : "📄 Show Script";
+      });
+
+      document.getElementById("btnCheckTask15").addEventListener("click", () => {
+        state.t15Checked = true;
+        renderTask15();
+        updateScoreAndSummary();
+        const s = getTaskScores();
+        showBanner("task15Feedback", s.t15, 3, `Task 1.5 Listening Score: ${s.t15} / 3!`);
+      });
+
+      document.getElementById("btnResetTask15").addEventListener("click", () => {
+        state.t15Answers = {};
+        state.t15Checked = false;
+        document.getElementById("task15Feedback").classList.add("hidden");
+        renderTask15();
+        updateScoreAndSummary();
+      });
+
+      // Copy Results for Teacher (using execCommand('copy') fallback-safe pattern)
+      document.getElementById("btnCopyTeacherReport").addEventListener("click", () => {
+        const s = getTaskScores();
+        const stName = document.getElementById("studentNameInput").value.trim() || "Student";
+        const stClass = document.getElementById("studentClassInput").value.trim() || "A1";
+
+        const reportText = [
+          `📘 A1 English Homework Report`,
+          `Student: ${stName} | Class: ${stClass}`,
+          `Total Score: ${s.total} / ${s.max}`,
+          `• Wordlist Opposites: ${s.opp}/4`,
+          `• Task 1.1 (to be): ${s.t11}/8`,
+          `• Task 1.1B (Stories): ${s.stories}/6 | True/False: ${s.tf}/3`,
+          `• Task 1.2 (have got): ${s.t12}/8`,
+          `• Task 1.3 (Family): ${s.t13}/6`,
+          `• Task 1.4 (Numbers): ${s.t14}/4`,
+          `• Task 1.5 (Listening): ${s.t15}/3`
+        ].join("\n");
+
+        const ta = document.createElement("textarea");
+        ta.value = reportText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          document.getElementById("copyStatusMessage").textContent = "✅ Results copied! Paste and send to your teacher.";
+        } catch (err) {
+          document.getElementById("copyStatusMessage").textContent = "Report ready: " + reportText.replace(/\n/g, " | ");
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Delegated Clicks & Input/Change Listeners
+      document.body.addEventListener("click", e => {
+        const spk = e.target.closest(".speak-btn");
+        if (spk) {
+          speakText(spk.getAttribute("data-speak") || "");
+          return;
+        }
+
+        const tfBtn = e.target.closest(".tf-choice-btn");
+        if (tfBtn) {
+          const id = tfBtn.getAttribute("data-tf-id");
+          state.tfAnswers[id] = tfBtn.getAttribute("data-tf-val");
+          renderStoriesAndTF();
+          updateScoreAndSummary();
+          return;
+        }
+
+        const bankBtn = e.target.closest(".bank-tile-btn");
+        if (bankBtn && !bankBtn.disabled) {
+          const bIdx = Number(bankBtn.getAttribute("data-bank-idx"));
+          state.t12Placed[state.t12ActiveGap] = bIdx;
+          const nextEmpty = state.t12Placed.findIndex(v => v === null);
+          if (nextEmpty !== -1) state.t12ActiveGap = nextEmpty;
+          renderTask12();
+          updateScoreAndSummary();
+          return;
+        }
+
+        const gapBtn = e.target.closest(".t12-gap-btn");
+        if (gapBtn) {
+          const gId = Number(gapBtn.getAttribute("data-gap-id"));
+          if (state.t12Placed[gId] !== null) {
+            state.t12Placed[gId] = null;
+          }
+          state.t12ActiveGap = gId;
+          renderTask12();
+          updateScoreAndSummary();
+        }
+      });
+
+      document.body.addEventListener("change", e => {
+        if (e.target.classList.contains("opp-select")) {
+          state.oppAnswers[e.target.getAttribute("data-opp-id")] = e.target.value;
+          updateScoreAndSummary();
+        } else if (e.target.classList.contains("t11-select")) {
+          state.t11Answers[Number(e.target.getAttribute("data-t11-id"))] = e.target.value;
+          updateScoreAndSummary();
+        } else if (e.target.classList.contains("story-gap-select")) {
+          state.storyAnswers[e.target.getAttribute("data-story-gap")] = e.target.value;
+          updateScoreAndSummary();
+        } else if (e.target.classList.contains("t15-select")) {
+          state.t15Answers[e.target.getAttribute("data-t15-id")] = e.target.value;
+          updateScoreAndSummary();
+        }
+      });
+
+      document.body.addEventListener("input", e => {
+        if (e.target.classList.contains("t13-input")) {
+          state.t13Inputs[Number(e.target.getAttribute("data-t13-id"))] = e.target.value;
+          updateScoreAndSummary();
+        } else if (e.target.classList.contains("t14-input")) {
+          state.t14Inputs[Number(e.target.getAttribute("data-t14-id"))] = e.target.value;
+          updateScoreAndSummary();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
